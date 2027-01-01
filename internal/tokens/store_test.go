@@ -51,7 +51,8 @@ func TestFind(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if inserted != *foundByID {
+	if inserted.CredentialsID != foundByID.CredentialsID || inserted.Token != foundByID.Token ||
+		!inserted.Expires.Equal(foundByID.Expires) {
 		t.Logf("inserted: %+v", inserted)
 		t.Logf("foundByID: %+v", *foundByID)
 		t.Fatal("inserted != found")
