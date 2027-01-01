@@ -1,0 +1,22 @@
+when:
+  - event: push
+    branch: master
+  - event: manual
+engine: microvm
+image: nixos
+dependencies:
+  - flyctl
+  - go
+steps:
+  - name: Test Go packages
+    command: |
+      set -eu
+      unset FLY_API_TOKEN GITHUB_MIRROR_KEY_B64
+      go test ./...
+  - name: Deploy to Fly
+    command: |
+      set -eu
+      unset GITHUB_MIRROR_KEY_B64
+      test "$TANGLED_REF" = refs/heads/master || exit 0
+      test "$TANGLED_PIPELINE_KIND" != pull_request || exit 0
+      flyctl deploy --remote-only
