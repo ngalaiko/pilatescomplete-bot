@@ -12,7 +12,7 @@ steps:
     command: |
       set -eu
       unset FLY_API_TOKEN GITHUB_MIRROR_KEY_B64
-      go test ./...
+      CGO_ENABLED=0 go test ./...
   - name: Deploy to Fly
     command: |
       set -eu
